@@ -14,6 +14,21 @@ repositories {
 loom {
 	splitEnvironmentSourceSets()
 
+	runs {
+		client {
+			programArguments.add("--username")
+			programArguments.add("Jasper")
+			runDirectory = file("run")
+		}
+
+		client2 {
+			client()
+			programArguments.add("--username")
+			programArguments.add("Steve")
+			runDirectory = file("run2")
+		}
+	}
+
 	mods {
 		"sneakkiss" {
 			sourceSet sourceSets.main

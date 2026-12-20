@@ -2,6 +2,7 @@ package me.jasperverbruggen.sneakkiss;
 
 import net.fabricmc.api.ModInitializer;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
+import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.resources.Identifier;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.phys.Vec3;
@@ -19,7 +20,6 @@ public class SneakKiss implements ModInitializer {
     // That way, it's clear which mod wrote info, warnings, and errors.
     public static final Logger LOGGER = LoggerFactory.getLogger(MOD_ID);
     private static final double LOOK_THRESHOLD = Math.cos(Math.toRadians(20));
-    private record PlayerPair(UUID first, UUID second) {}
     private final Map<PlayerPair, Integer> kissTimers = new HashMap<>();
     private final Set<PlayerPair> kissedPairs = new HashSet<>();
 
@@ -65,6 +65,7 @@ public class SneakKiss implements ModInitializer {
                             activePairs.add(pair);
                             int ticks = kissTimers.getOrDefault(pair, 0) + 1;
                             kissTimers.put(pair, ticks);
+
                             if (ticks == 40) {
                                 LOGGER.info("{} kissed {}",
                                         player.getName().getString(),
@@ -72,6 +73,7 @@ public class SneakKiss implements ModInitializer {
 
                                 kissedPairs.add(pair);
                                 kissTimers.remove(pair);
+                                spawnHearts(player, nearbyPlayer);
                             }
                         }
                     }
@@ -91,9 +93,19 @@ public class SneakKiss implements ModInitializer {
 
         return dotProduct >= LOOK_THRESHOLD;
     }
+
     private void spawnHearts(ServerPlayer first, ServerPlayer second) {
         Vec3 midpoint = first.getEyePosition().add(second.getEyePosition()).scale(0.5);
-        // I am calculating the midpoint where to spawn the hearts :)
+        first.level().sendParticles(
+                ParticleTypes.HEART,
+                midpoint.x, midpoint.y + 0.3, midpoint.z,
+                3,
+                0.20, 0.10, 0.20,
+                0.01
+        );
+    }
+
+    private record PlayerPair(UUID first, UUID second) {
     }
 
 }

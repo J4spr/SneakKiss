@@ -1,0 +1,262 @@
+---- Minecraft Network Protocol Error Report ----
+// +'${`%&NO CARRIER
+
+Time: 2026-12-20 18:41:32
+Description: Packet handling error
+
+io.netty.handler.codec.EncoderException: Pipeline has no outbound protocol configured, can't process packet ServerboundChunkBatchReceivedPacket[desiredChunksPerTick=1.75]
+	at knot//net.minecraft.network.UnconfiguredPipelineHandler$Outbound.write(UnconfiguredPipelineHandler.java:48)
+	at knot//io.netty.channel.AbstractChannelHandlerContext.write(AbstractChannelHandlerContext.java:800)
+	at knot//io.netty.channel.AbstractChannelHandlerContext.write(AbstractChannelHandlerContext.java:737)
+	at knot//io.netty.channel.ChannelOutboundHandlerAdapter.write(ChannelOutboundHandlerAdapter.java:113)
+	at knot//net.minecraft.network.Connection$2.write(Connection.java:489)
+	at knot//io.netty.channel.AbstractChannelHandlerContext.write(AbstractChannelHandlerContext.java:800)
+	at knot//io.netty.channel.AbstractChannelHandlerContext.writeAndFlush(AbstractChannelHandlerContext.java:776)
+	at knot//io.netty.channel.DefaultChannelPipeline.writeAndFlush(DefaultChannelPipeline.java:1041)
+	at knot//io.netty.channel.Channel.writeAndFlush(Channel.java:262)
+	at knot//net.minecraft.network.Connection.doSendPacket(Connection.java:329)
+	at knot//net.minecraft.network.Connection.sendPacket(Connection.java:317)
+	at knot//net.minecraft.network.Connection.send(Connection.java:299)
+	at knot//net.minecraft.network.Connection.send(Connection.java:293)
+	at knot//net.minecraft.network.Connection.send(Connection.java:289)
+	at knot//net.minecraft.client.multiplayer.ClientCommonPacketListenerImpl.send(ClientCommonPacketListenerImpl.java:386)
+	at knot//net.minecraft.client.multiplayer.ClientPacketListener.handleChunkBatchFinished(ClientPacketListener.java:2443)
+	at knot//net.minecraft.network.protocol.game.ClientboundChunkBatchFinishedPacket.handle(ClientboundChunkBatchFinishedPacket.java:26)
+	at knot//net.minecraft.network.protocol.game.ClientboundChunkBatchFinishedPacket.handle(ClientboundChunkBatchFinishedPacket.java:8)
+	at knot//net.minecraft.network.Connection.genericsFtw(Connection.java:182)
+	at knot//net.minecraft.network.Connection.channelRead0(Connection.java:167)
+	at knot//net.minecraft.network.Connection.channelRead0(Connection.java:59)
+	at knot//io.netty.channel.SimpleChannelInboundHandler.channelRead(SimpleChannelInboundHandler.java:99)
+	at knot//io.netty.channel.AbstractChannelHandlerContext.fireChannelRead(AbstractChannelHandlerContext.java:357)
+	at knot//io.netty.handler.codec.MessageToMessageDecoder.channelRead(MessageToMessageDecoder.java:107)
+	at knot//io.netty.channel.AbstractChannelHandlerContext.fireChannelRead(AbstractChannelHandlerContext.java:357)
+	at knot//io.netty.handler.codec.MessageToMessageDecoder.channelRead(MessageToMessageDecoder.java:107)
+	at knot//io.netty.channel.AbstractChannelHandlerContext.fireChannelRead(AbstractChannelHandlerContext.java:357)
+	at knot//io.netty.handler.codec.ByteToMessageDecoder.fireChannelRead(ByteToMessageDecoder.java:361)
+	at knot//io.netty.handler.codec.ByteToMessageDecoder.channelRead(ByteToMessageDecoder.java:325)
+	at knot//io.netty.channel.AbstractChannelHandlerContext.fireChannelRead(AbstractChannelHandlerContext.java:357)
+	at knot//io.netty.handler.flow.FlowControlHandler.dequeue(FlowControlHandler.java:235)
+	at knot//io.netty.handler.flow.FlowControlHandler.dequeueAll(FlowControlHandler.java:212)
+	at knot//io.netty.handler.flow.FlowControlHandler.channelRead(FlowControlHandler.java:187)
+	at knot//io.netty.channel.AbstractChannelHandlerContext.fireChannelRead(AbstractChannelHandlerContext.java:355)
+	at knot//io.netty.handler.codec.ByteToMessageDecoder.fireChannelRead(ByteToMessageDecoder.java:361)
+	at knot//io.netty.handler.codec.ByteToMessageDecoder.channelRead(ByteToMessageDecoder.java:325)
+	at knot//io.netty.channel.AbstractChannelHandlerContext.fireChannelRead(AbstractChannelHandlerContext.java:357)
+	at knot//io.netty.handler.codec.ByteToMessageDecoder.fireChannelRead(ByteToMessageDecoder.java:361)
+	at knot//io.netty.handler.codec.ByteToMessageDecoder.fireChannelRead(ByteToMessageDecoder.java:348)
+	at knot//io.netty.handler.codec.ByteToMessageDecoder.callDecode(ByteToMessageDecoder.java:470)
+	at knot//io.netty.handler.codec.ByteToMessageDecoder.channelRead(ByteToMessageDecoder.java:296)
+	at knot//io.netty.channel.AbstractChannelHandlerContext.fireChannelRead(AbstractChannelHandlerContext.java:357)
+	at knot//io.netty.handler.codec.MessageToMessageDecoder.channelRead(MessageToMessageDecoder.java:107)
+	at knot//io.netty.channel.AbstractChannelHandlerContext.fireChannelRead(AbstractChannelHandlerContext.java:357)
+	at knot//io.netty.handler.timeout.IdleStateHandler.channelRead(IdleStateHandler.java:288)
+	at knot//io.netty.channel.AbstractChannelHandlerContext.fireChannelRead(AbstractChannelHandlerContext.java:355)
+	at knot//io.netty.channel.DefaultChannelPipeline$HeadContext.channelRead(DefaultChannelPipeline.java:1429)
+	at knot//io.netty.channel.DefaultChannelPipeline.fireChannelRead(DefaultChannelPipeline.java:918)
+	at knot//io.netty.channel.nio.AbstractNioByteChannel$NioByteUnsafe.read(AbstractNioByteChannel.java:176)
+	at knot//io.netty.channel.nio.AbstractNioChannel$AbstractNioUnsafe.handle(AbstractNioChannel.java:445)
+	at knot//io.netty.channel.nio.NioIoHandler$DefaultNioRegistration.handle(NioIoHandler.java:388)
+	at knot//io.netty.channel.nio.NioIoHandler.processSelectedKey(NioIoHandler.java:596)
+	at knot//io.netty.channel.nio.NioIoHandler.processSelectedKeysOptimized(NioIoHandler.java:571)
+	at knot//io.netty.channel.nio.NioIoHandler.processSelectedKeys(NioIoHandler.java:512)
+	at knot//io.netty.channel.nio.NioIoHandler.run(NioIoHandler.java:484)
+	at knot//io.netty.channel.SingleThreadIoEventLoop.runIo(SingleThreadIoEventLoop.java:225)
+	at knot//io.netty.channel.SingleThreadIoEventLoop.run(SingleThreadIoEventLoop.java:196)
+	at knot//io.netty.util.concurrent.SingleThreadEventExecutor$5.run(SingleThreadEventExecutor.java:1195)
+	at knot//io.netty.util.internal.ThreadExecutorMap$2.run(ThreadExecutorMap.java:74)
+	at java.base/java.lang.Thread.run(Thread.java:1474)
+
+
+A detailed walkthrough of the error, its code path and all known details is as follows:
+---------------------------------------------------------------------------------------
+
+-- Head --
+Thread: Netty NIO IO #3
+Stacktrace:
+	at knot//net.minecraft.network.PacketListener.fillCrashReport(PacketListener.java:33)
+
+-- Connection --
+Details:
+	Protocol: play
+	Flow: CLIENTBOUND
+	Is Local: false
+	Server type: LAN
+	Server brand: fabric
+Stacktrace:
+	at knot//net.minecraft.network.PacketListener.fillCrashReport(PacketListener.java:33)
+	at knot//net.minecraft.network.protocol.PacketUtils.fillCrashReport(PacketUtils.java:47)
+	at knot//net.minecraft.client.multiplayer.ClientCommonPacketListenerImpl.storeDisconnectionReport(ClientCommonPacketListenerImpl.java:146)
+	at knot//net.minecraft.client.multiplayer.ClientCommonPacketListenerImpl.createDisconnectionInfo(ClientCommonPacketListenerImpl.java:137)
+	at knot//net.minecraft.network.Connection.exceptionCaught(Connection.java:135)
+	at knot//io.netty.channel.AbstractChannelHandlerContext.invokeExceptionCaught(AbstractChannelHandlerContext.java:290)
+	at knot//io.netty.channel.AbstractChannelHandlerContext.fireExceptionCaught(AbstractChannelHandlerContext.java:272)
+	at knot//io.netty.channel.DefaultChannelPipeline$HeadContext.exceptionCaught(DefaultChannelPipeline.java:1396)
+	at knot//io.netty.channel.DefaultChannelPipeline.fireExceptionCaught(DefaultChannelPipeline.java:890)
+	at knot//io.netty.channel.VoidChannelPromise.fireException0(VoidChannelPromise.java:236)
+	at knot//io.netty.channel.VoidChannelPromise.tryFailure(VoidChannelPromise.java:178)
+	at knot//io.netty.util.internal.PromiseNotificationUtil.tryFailure(PromiseNotificationUtil.java:64)
+	at knot//io.netty.channel.AbstractChannelHandlerContext.notifyOutboundHandlerException(AbstractChannelHandlerContext.java:865)
+	at knot//io.netty.channel.AbstractChannelHandlerContext.write(AbstractChannelHandlerContext.java:805)
+	at knot//io.netty.channel.AbstractChannelHandlerContext.write(AbstractChannelHandlerContext.java:737)
+	at knot//io.netty.channel.ChannelOutboundHandlerAdapter.write(ChannelOutboundHandlerAdapter.java:113)
+	at knot//net.minecraft.network.Connection$2.write(Connection.java:489)
+	at knot//io.netty.channel.AbstractChannelHandlerContext.write(AbstractChannelHandlerContext.java:800)
+	at knot//io.netty.channel.AbstractChannelHandlerContext.writeAndFlush(AbstractChannelHandlerContext.java:776)
+	at knot//io.netty.channel.DefaultChannelPipeline.writeAndFlush(DefaultChannelPipeline.java:1041)
+	at knot//io.netty.channel.Channel.writeAndFlush(Channel.java:262)
+	at knot//net.minecraft.network.Connection.doSendPacket(Connection.java:329)
+	at knot//net.minecraft.network.Connection.sendPacket(Connection.java:317)
+	at knot//net.minecraft.network.Connection.send(Connection.java:299)
+	at knot//net.minecraft.network.Connection.send(Connection.java:293)
+	at knot//net.minecraft.network.Connection.send(Connection.java:289)
+	at knot//net.minecraft.client.multiplayer.ClientCommonPacketListenerImpl.send(ClientCommonPacketListenerImpl.java:386)
+	at knot//net.minecraft.client.multiplayer.ClientPacketListener.handleChunkBatchFinished(ClientPacketListener.java:2443)
+	at knot//net.minecraft.network.protocol.game.ClientboundChunkBatchFinishedPacket.handle(ClientboundChunkBatchFinishedPacket.java:26)
+	at knot//net.minecraft.network.protocol.game.ClientboundChunkBatchFinishedPacket.handle(ClientboundChunkBatchFinishedPacket.java:8)
+	at knot//net.minecraft.network.Connection.genericsFtw(Connection.java:182)
+	at knot//net.minecraft.network.Connection.channelRead0(Connection.java:167)
+	at knot//net.minecraft.network.Connection.channelRead0(Connection.java:59)
+	at knot//io.netty.channel.SimpleChannelInboundHandler.channelRead(SimpleChannelInboundHandler.java:99)
+	at knot//io.netty.channel.AbstractChannelHandlerContext.fireChannelRead(AbstractChannelHandlerContext.java:357)
+	at knot//io.netty.handler.codec.MessageToMessageDecoder.channelRead(MessageToMessageDecoder.java:107)
+	at knot//io.netty.channel.AbstractChannelHandlerContext.fireChannelRead(AbstractChannelHandlerContext.java:357)
+	at knot//io.netty.handler.codec.MessageToMessageDecoder.channelRead(MessageToMessageDecoder.java:107)
+	at knot//io.netty.channel.AbstractChannelHandlerContext.fireChannelRead(AbstractChannelHandlerContext.java:357)
+	at knot//io.netty.handler.codec.ByteToMessageDecoder.fireChannelRead(ByteToMessageDecoder.java:361)
+	at knot//io.netty.handler.codec.ByteToMessageDecoder.channelRead(ByteToMessageDecoder.java:325)
+	at knot//io.netty.channel.AbstractChannelHandlerContext.fireChannelRead(AbstractChannelHandlerContext.java:357)
+	at knot//io.netty.handler.flow.FlowControlHandler.dequeue(FlowControlHandler.java:235)
+	at knot//io.netty.handler.flow.FlowControlHandler.dequeueAll(FlowControlHandler.java:212)
+	at knot//io.netty.handler.flow.FlowControlHandler.channelRead(FlowControlHandler.java:187)
+	at knot//io.netty.channel.AbstractChannelHandlerContext.fireChannelRead(AbstractChannelHandlerContext.java:355)
+	at knot//io.netty.handler.codec.ByteToMessageDecoder.fireChannelRead(ByteToMessageDecoder.java:361)
+	at knot//io.netty.handler.codec.ByteToMessageDecoder.channelRead(ByteToMessageDecoder.java:325)
+	at knot//io.netty.channel.AbstractChannelHandlerContext.fireChannelRead(AbstractChannelHandlerContext.java:357)
+	at knot//io.netty.handler.codec.ByteToMessageDecoder.fireChannelRead(ByteToMessageDecoder.java:361)
+	at knot//io.netty.handler.codec.ByteToMessageDecoder.fireChannelRead(ByteToMessageDecoder.java:348)
+	at knot//io.netty.handler.codec.ByteToMessageDecoder.callDecode(ByteToMessageDecoder.java:470)
+	at knot//io.netty.handler.codec.ByteToMessageDecoder.channelRead(ByteToMessageDecoder.java:296)
+	at knot//io.netty.channel.AbstractChannelHandlerContext.fireChannelRead(AbstractChannelHandlerContext.java:357)
+	at knot//io.netty.handler.codec.MessageToMessageDecoder.channelRead(MessageToMessageDecoder.java:107)
+	at knot//io.netty.channel.AbstractChannelHandlerContext.fireChannelRead(AbstractChannelHandlerContext.java:357)
+	at knot//io.netty.handler.timeout.IdleStateHandler.channelRead(IdleStateHandler.java:288)
+	at knot//io.netty.channel.AbstractChannelHandlerContext.fireChannelRead(AbstractChannelHandlerContext.java:355)
+	at knot//io.netty.channel.DefaultChannelPipeline$HeadContext.channelRead(DefaultChannelPipeline.java:1429)
+	at knot//io.netty.channel.DefaultChannelPipeline.fireChannelRead(DefaultChannelPipeline.java:918)
+	at knot//io.netty.channel.nio.AbstractNioByteChannel$NioByteUnsafe.read(AbstractNioByteChannel.java:176)
+	at knot//io.netty.channel.nio.AbstractNioChannel$AbstractNioUnsafe.handle(AbstractNioChannel.java:445)
+	at knot//io.netty.channel.nio.NioIoHandler$DefaultNioRegistration.handle(NioIoHandler.java:388)
+	at knot//io.netty.channel.nio.NioIoHandler.processSelectedKey(NioIoHandler.java:596)
+	at knot//io.netty.channel.nio.NioIoHandler.processSelectedKeysOptimized(NioIoHandler.java:571)
+	at knot//io.netty.channel.nio.NioIoHandler.processSelectedKeys(NioIoHandler.java:512)
+	at knot//io.netty.channel.nio.NioIoHandler.run(NioIoHandler.java:484)
+	at knot//io.netty.channel.SingleThreadIoEventLoop.runIo(SingleThreadIoEventLoop.java:225)
+	at knot//io.netty.channel.SingleThreadIoEventLoop.run(SingleThreadIoEventLoop.java:196)
+	at knot//io.netty.util.concurrent.SingleThreadEventExecutor$5.run(SingleThreadEventExecutor.java:1195)
+	at knot//io.netty.util.internal.ThreadExecutorMap$2.run(ThreadExecutorMap.java:74)
+	at java.base/java.lang.Thread.run(Thread.java:1474)
+
+-- System Details --
+Details:
+	Minecraft Version: 26.2
+	Minecraft Version ID: 26.2
+	Operating System: Windows 11 (amd64) version 10.0
+	Java Version: 25.0.2, Oracle Corporation
+	Java VM Version: OpenJDK 64-Bit Server VM (mixed mode, sharing), Oracle Corporation
+	Memory: 208468616 bytes (198 MiB) / 473956352 bytes (452 MiB) up to 8518631424 bytes (8124 MiB)
+	Memory (heap): init: 508MiB, used: 251MiB, committed: 452MiB, max: 8124MiB
+	Memory (non-head): init: 007MiB, used: 179MiB, committed: 183MiB, max: 000MiB
+	CPUs: 8
+	Processor Vendor: GenuineIntel
+	Processor Name: 11th Gen Intel(R) Core(TM) i7-1165G7 @ 2.80GHz
+	Identifier: Intel64 Family 6 Model 140 Stepping 1
+	Microarchitecture: Tiger Lake
+	Frequency (GHz): 2.80
+	Number of physical packages: 1
+	Number of physical CPUs: 4
+	Number of logical CPUs: 8
+	Graphics card #0 name: NVIDIA T500
+	Graphics card #0 vendor: NVIDIA
+	Graphics card #0 VRAM (MiB): 4096.00
+	Graphics card #0 deviceId: VideoController1
+	Graphics card #0 versionInfo: 32.0.15.9686
+	Graphics card #1 name: Intel(R) Iris(R) Xe Graphics
+	Graphics card #1 vendor: Intel Corporation
+	Graphics card #1 VRAM (MiB): 2048.00
+	Graphics card #1 deviceId: VideoController2
+	Graphics card #1 versionInfo: 32.0.101.7085
+	Memory slot #0 capacity (MiB): 16384.00
+	Memory slot #0 clockSpeed (GHz): 3.20
+	Memory slot #0 type: DDR4
+	Memory slot #1 capacity (MiB): 16384.00
+	Memory slot #1 clockSpeed (GHz): 3.20
+	Memory slot #1 type: DDR4
+	Virtual memory max (MiB): 40171.05
+	Virtual memory used (MiB): 35354.86
+	Swap memory total (MiB): 7680.00
+	Swap memory used (MiB): 2312.48
+	Space in storage for jna.tmpdir (MiB): <path not set>
+	Space in storage for org.lwjgl.system.SharedLibraryExtractPath (MiB): <path not set>
+	Space in storage for io.netty.native.workdir (MiB): <path not set>
+	Space in storage for java.io.tmpdir (MiB): available: 77228.84, total: 487191.00
+	Space in storage for workdir (MiB): available: 77228.84, total: 487191.00
+	Operating System Version: Microsoft Windows 11 build 26300
+	Process Elevated: false
+	Process Loads: Uptime: 81s, user: 105s (130.38%), kernel: 14s (17.14%), total: 119s (147.52%)
+	Process Virtual Size (MiB): 19.77
+	Process Resident Size (MiB): 1038.70
+	JVM Flags: 1 total; -XX:StackShadowPages=32
+	Debug Flags: 0 total; 
+	Fabric Mods: 
+		fabric-advancement-api-v1: Fabric Advancement API (v1) 1.0.1+58719a3b9e
+		fabric-api: Fabric API 0.161.2+26.2
+		fabric-api-base: Fabric API Base 2.0.5+ece063239e
+		fabric-api-lookup-api-v1: Fabric API Lookup API (v1) 2.0.19+11e1c9a39e
+		fabric-biome-api-v1: Fabric Biome API (v1) 18.0.7+c7bd5b8e9e
+		fabric-block-api-v1: Fabric Block API (v1) 3.1.1+53515aab9e
+		fabric-block-getter-api-v2: Fabric BlockGetter API (v2) 2.0.8+ec56b6019e
+		fabric-client-gametest-api-v1: Fabric Client Game Test API (v1) 6.0.4+0f4f1dca9e
+		fabric-command-api-v2: Fabric Command API (v2) 3.1.1+00cb03469e
+		fabric-content-registries-v0: Fabric Content Registries (v0) 11.3.3+37b1aa249e
+		fabric-convention-tags-v2: Fabric Convention Tags (v2) 4.7.2+1f023a9e9e
+		fabric-crash-report-info-v1: Fabric Crash Report Info (v1) 1.0.6+086d547a9e
+		fabric-creative-tab-api-v1: Fabric Creative Tab API (v1) 5.0.16+6468574f9e
+		fabric-data-attachment-api-v1: Fabric Data Attachment API (v1) 2.2.21+515ac5339e
+		fabric-data-generation-api-v1: Fabric Data Generation API (v1) 25.6.2+c0da0b829e
+		fabric-debug-api-v1: Fabric Debug API (v1) 1.0.3+c792624d9e
+		fabric-dimensions-v1: Fabric Dimensions API (v1) 5.1.13+515ac5339e
+		fabric-entity-events-v1: Fabric Entity Events (v1) 5.0.6+06488ac19e
+		fabric-events-interaction-v0: Fabric Events Interaction (v0) 5.2.10+515ac5339e
+		fabric-game-rule-api-v1: Fabric Game Rule API (v1) 4.0.9+46a6d00c9e
+		fabric-gametest-api-v1: Fabric Game Test API (v1) 4.0.24+4a7fa0819e
+		fabric-item-api-v1: Fabric Item API (v1) 14.5.1+c68f6cbe9e
+		fabric-key-mapping-api-v1: Fabric Key Mapping API (v1) 2.0.6+e2bdee789e
+		fabric-lifecycle-events-v1: Fabric Lifecycle Events (v1) 4.1.5+29b6eb019e
+		fabric-loot-api-v3: Fabric Loot API (v3) 3.0.18+06488ac19e
+		fabric-menu-api-v1: Fabric Menu API (v1) 2.0.19+086d547a9e
+		fabric-message-api-v1: Fabric Message API (v1) 7.1.0+ee5cf7869e
+		fabric-model-loading-api-v1: Fabric Model Loading API (v1) 8.0.18+c80601bb9e
+		fabric-networking-api-v1: Fabric Networking API (v1) 6.3.6+7c7bbfe49e
+		fabric-object-builder-api-v1: Fabric Object Builder API (v1) 24.1.3+6fcd5f039e
+		fabric-particles-v1: Fabric Particles (v1) 5.0.21+d1756aa99e
+		fabric-permission-api-v1: Fabric Permission API (v1) 1.0.7+42def1f39e
+		fabric-recipe-api-v1: Fabric Recipe API (v1) 9.0.24+11e1c9a39e
+		fabric-registry-sync-v0: Fabric Registry Sync (v0) 7.1.3+c7bd5b8e9e
+		fabric-renderer-api-v1: Fabric Renderer API (v1) 14.1.5+2b0d8a229e
+		fabric-renderer-indigo: Fabric Renderer - Indigo 9.1.5+2b0d8a229e
+		fabric-rendering-fluids-v1: Fabric Rendering Fluids (v1) 6.0.5+06488ac19e
+		fabric-rendering-v1: Fabric Rendering (v1) 25.3.4+515ac5339e
+		fabric-resource-conditions-api-v1: Fabric Resource Conditions API (v1) 6.1.1+10e9a28b9e
+		fabric-resource-loader-v0: Fabric Resource Loader (v0) 3.3.21+4fc5413f9e
+		fabric-resource-loader-v1: Fabric Resource Loader (v1) 2.0.14+ae00412c9e
+		fabric-screen-api-v1: Fabric Screen API (v1) 5.2.2+5087f8249e
+		fabric-serialization-api-v1: Fabric Serialization API (v1) 2.0.5+11a26f319e
+		fabric-sound-api-v1: Fabric Sound API (v1) 2.0.6+11a26f319e
+		fabric-tag-api-v1: Fabric Tag API (v1) 2.1.5+515ac5339e
+		fabric-transfer-api-v1: Fabric Transfer API (v1) 8.0.14+11dbb7d79e
+		fabric-transitive-access-wideners-v1: Fabric Transitive Access Wideners (v1) 8.1.5+67c847259e
+		fabricloader: Fabric Loader 0.20.1
+		java: OpenJDK 64-Bit Server VM 25
+		minecraft: Minecraft 26.2
+		mixinextras: MixinExtras 0.5.5
+		sneakkiss: sneakKiss 1.0.0

@@ -1,0 +1,8 @@
+<component name="ProjectRunConfigurationManager">
+  <configuration default="false" name="sneakkiss multiplayer" type="CompoundRunConfigurationType">
+    <toRun name="Minecraft Client" type="GradleRunConfiguration" />
+    <toRun name="Minecraft Client 2" type="GradleRunConfiguration" />
+    <toRun name="Minecraft Server" type="GradleRunConfiguration" />
+    <method v="2" />
+  </configuration>
+</component>
