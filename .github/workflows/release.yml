@@ -1,0 +1,59 @@
+name: Release SneakKiss
+
+on:
+  push:
+    tags:
+      - 'v*'
+
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: 'Existing release tag (e.g. v1.0)'
+        required: true
+        type: string
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+
+    env:
+      TAG: ${{ inputs.tag || github.ref_name }}
+
+    steps:
+      - name: Checkout tagged commit
+        uses: actions/checkout@v7
+        with:
+          ref: refs/tags/${{ env.TAG }}
+
+      - name: Set up Java 25
+        uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: '25'
+          cache: gradle
+
+      - name: Make Gradle wrapper executable
+        run: chmod +x gradlew
+
+      - name: Build SneakKiss
+        run: ./gradlew clean build -Pmod_version="${TAG#v}"
+
+      - name: Create GitHub Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mapfile -t jars < <(find build/libs -maxdepth 1 \
+            -name '*.jar' ! -name '*-sources.jar' ! -name '*-dev.jar')
+
+          if [ "${#jars[@]}" -ne 1 ]; then
+            echo "Expected exactly one distributable JAR"
+            exit 1
+          fi
+
+          gh release create "$TAG" "${jars[0]}" \
+            --title "SneakKiss $TAG" \
+            --verify-tag \
+            --generate-notes
